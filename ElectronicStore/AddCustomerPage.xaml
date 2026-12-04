@@ -35,7 +35,8 @@
             <Label Text="Новый покупатель" FontSize="20" FontAttributes="Bold" TextColor="#0F6CBD" Margin="0,0,0,8"/>
 
             <Label Text="ФИО" Style="{StaticResource FieldLabel}"/>
-            <Entry x:Name="NameEntry" TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
+            <Entry x:Name="NameEntry" HeightRequest="40"
+                   TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
                 <Entry.Behaviors>
                     <toolkit:TextValidationBehavior
                         InvalidStyle="{StaticResource InvalidEntryStyle}"
@@ -48,7 +49,7 @@
 
             <Label Text="ЭЛЕКТРОННАЯ ПОЧТА" Style="{StaticResource FieldLabel}"/>
             <!-- Проверка шаблона e-mail: символы @ и точка (ЛР6) -->
-            <Entry x:Name="EmailEntry" Placeholder="login@example.com"
+            <Entry x:Name="EmailEntry" HeightRequest="40" Placeholder="login@example.com"
                    TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
                 <Entry.Behaviors>
                     <toolkit:TextValidationBehavior
@@ -62,7 +63,7 @@
             </Entry>
 
             <Label Text="ТЕЛЕФОН" Style="{StaticResource FieldLabel}"/>
-            <Entry x:Name="PhoneEntry" Keyboard="Telephone"
+            <Entry x:Name="PhoneEntry" HeightRequest="40" Keyboard="Telephone"
                    TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
                 <Entry.Behaviors>
                     <toolkit:NumericValidationBehavior

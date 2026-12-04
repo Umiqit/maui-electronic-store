@@ -35,7 +35,7 @@
                    FontSize="20" FontAttributes="Bold" TextColor="#0F6CBD" Margin="0,0,0,8"/>
 
             <Label Text="НАЗВАНИЕ" Style="{StaticResource FieldLabel}"/>
-            <Entry x:Name="NameEntry" TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
+            <Entry x:Name="NameEntry" HeightRequest="40" TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
                 <Entry.Behaviors>
                     <toolkit:TextValidationBehavior
                         InvalidStyle="{StaticResource InvalidEntryStyle}"
@@ -47,10 +47,10 @@
             </Entry>
 
             <Label Text="ОПИСАНИЕ" Style="{StaticResource FieldLabel}"/>
-            <Entry x:Name="DescriptionEntry" TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White"/>
+            <Entry x:Name="DescriptionEntry" HeightRequest="40" TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White"/>
 
             <Label Text="ЦЕНА" Style="{StaticResource FieldLabel}"/>
-            <Entry x:Name="PriceEntry" Keyboard="Numeric" TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
+            <Entry x:Name="PriceEntry" HeightRequest="40" Keyboard="Numeric" TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
                 <Entry.Behaviors>
                     <toolkit:NumericValidationBehavior
                         InvalidStyle="{StaticResource InvalidEntryStyle}"
@@ -60,7 +60,7 @@
             </Entry>
 
             <Label Text="КОЛИЧЕСТВО НА СКЛАДЕ" Style="{StaticResource FieldLabel}"/>
-            <Entry x:Name="StockEntry" Keyboard="Numeric" TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
+            <Entry x:Name="StockEntry" HeightRequest="40" Keyboard="Numeric" TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
                 <Entry.Behaviors>
                     <toolkit:NumericValidationBehavior
                         InvalidStyle="{StaticResource InvalidEntryStyle}"
