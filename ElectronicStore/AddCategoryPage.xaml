@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="ElectronicStore.AddCategoryPage"
+             Title="Новая категория"
+             BackgroundColor="#FAFAFA">
+
+    <ContentPage.Resources>
+        <Style x:Key="InvalidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="#C42B1C" />
+            <Setter Property="HeightRequest" Value="45" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style x:Key="ValidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="#242424" />
+            <Setter Property="HeightRequest" Value="45" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style x:Key="FluentButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#0F6CBD" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#E1E1E1" />
+            <Setter Property="TextColor" Value="#242424" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#616161" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="6" Padding="24" MaximumWidthRequest="560"
+                             HorizontalOptions="Center">
+
+            <Label Text="Новая категория"
+                   FontSize="20" FontAttributes="Bold" TextColor="#0F6CBD" Margin="0,0,0,4"/>
+            <Label Text="Категории используются в поиске, фильтрах и отчётах"
+                   FontSize="13" TextColor="#616161" Margin="0,0,0,12"/>
+
+            <Label Text="НАЗВАНИЕ КАТЕГОРИИ" Style="{StaticResource FieldLabel}"/>
+            <Entry x:Name="NameEntry" Placeholder="Например: Мониторы"
+                   TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
+                <Entry.Behaviors>
+                    <toolkit:TextValidationBehavior
+                        InvalidStyle="{StaticResource InvalidEntryStyle}"
+                        ValidStyle="{StaticResource ValidEntryStyle}"
+                        Flags="ValidateOnValueChanged"
+                        MinimumLength="1"
+                        MaximumLength="100"/>
+                </Entry.Behaviors>
+            </Entry>
+
+            <Label x:Name="ErrorLabel" Text=""
+                   TextColor="#C42B1C" FontSize="13" FontAttributes="Bold"
+                   HorizontalOptions="Center" Margin="0,10,0,0"
+                   IsVisible="False"/>
+
+            <Button Text="Добавить категорию" x:Name="CreateButton"
+                    Style="{StaticResource FluentButton}" Margin="0,12,0,0"
+                    Clicked="CreateButton_Clicked"/>
+
+            <Button Text="Отмена"
+                    Style="{StaticResource SecondaryButton}" Margin="0,8,0,0"
+                    Clicked="CancelButton_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

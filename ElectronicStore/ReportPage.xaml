@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ElectronicStore.ReportPage"
+             Title="Конструктор отчётов"
+             BackgroundColor="#FAFAFA">
+
+    <ContentPage.Resources>
+        <Style x:Key="FluentButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#0F6CBD" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#E1E1E1" />
+            <Setter Property="TextColor" Value="#242424" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#616161" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <Style x:Key="FilterEntry" TargetType="Entry">
+            <Setter Property="TextColor" Value="#242424" />
+            <Setter Property="PlaceholderColor" Value="#8A8A8A" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="40" />
+            <Setter Property="BackgroundColor" Value="White" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="Label">
+            <Setter Property="TextColor" Value="#0F6CBD" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="24" MaximumWidthRequest="640"
+                             HorizontalOptions="Center">
+
+            <Label Text="Конструктор отчётов"
+                   FontSize="20" FontAttributes="Bold" TextColor="#0F6CBD"/>
+            <Label Text="Выберите критерии: категория, период, модель, статус заказа"
+                   FontSize="13" TextColor="#616161"/>
+
+            <Border BackgroundColor="White" Stroke="#E1E1E1" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8" Padding="16,12">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="ТИП ОТЧЁТА" Style="{StaticResource FieldLabel}"/>
+                    <Picker x:Name="ReportTypePicker" TextColor="#242424" FontSize="14"/>
+
+                    <Label Text="МЕНЕДЖЕР (для отчёта «Продажи»)" Style="{StaticResource FieldLabel}"/>
+                    <Picker x:Name="ManagerFilterPicker" TextColor="#242424" FontSize="14"/>
+                    <Label Text="КАТЕГОРИЯ" Style="{StaticResource FieldLabel}"/>
+                    <Picker x:Name="CategoryPicker" TextColor="#242424" FontSize="14"/>
+
+                    <Label Text="МОДЕЛЬ / НАЗВАНИЕ (часть текста)" Style="{StaticResource FieldLabel}"/>
+                    <Entry x:Name="ModelEntry" Placeholder="Например: Galaxy, iPhone, ThinkPad"
+                           Style="{StaticResource FilterEntry}"/>
+
+                    <Label Text="ПЕРИОД (для отчёта «Продажи»)" Style="{StaticResource FieldLabel}"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Entry x:Name="DateFromEntry" Grid.Column="0" Style="{StaticResource FilterEntry}"
+                               Placeholder="Дата от (дд.мм.гггг)"/>
+                        <Entry x:Name="DateToEntry" Grid.Column="1" Style="{StaticResource FilterEntry}"
+                               Placeholder="Дата до (дд.мм.гггг)"/>
+                    </Grid>
+
+                    <Label Text="СТАТУС ЗАКАЗА (для отчёта «Продажи»)" Style="{StaticResource FieldLabel}"/>
+                    <Picker x:Name="StatusPicker" TextColor="#242424" FontSize="14"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Предпросмотр: сколько строк попадёт в отчёт -->
+            <Border x:Name="PreviewPanel" BackgroundColor="#F0F7FD" Stroke="#0F6CBD"
+                    StrokeThickness="1" StrokeShape="RoundRectangle 8" Padding="14,10"
+                    IsVisible="False">
+                <Label x:Name="PreviewLabel" FontSize="13" TextColor="#242424"/>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Button Text="Предпросмотр" Grid.Column="0"
+                        Style="{StaticResource SecondaryButton}"
+                        Clicked="Preview_Clicked"/>
+                <Button Text="Сформировать отчёт" Grid.Column="1"
+                        Style="{StaticResource FluentButton}"
+                        Clicked="Generate_Clicked"/>
+            </Grid>
+
+            <Button Text="Закрыть"
+                    Style="{StaticResource SecondaryButton}"
+                    Clicked="Close_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

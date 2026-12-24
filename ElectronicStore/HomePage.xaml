@@ -33,11 +33,27 @@
             <Setter Property="HeightRequest" Value="36" />
         </Style>
 
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#E1E1E1" />
+            <Setter Property="TextColor" Value="#242424" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+
         <!-- Текст подписей колонок -->
         <Style x:Key="ColumnHeader" TargetType="Label">
             <Setter Property="TextColor" Value="#616161" />
             <Setter Property="FontSize" Value="12" />
             <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+
+        <!-- Карточка статистики -->
+        <Style x:Key="StatCard" TargetType="Border">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="Stroke" Value="#E1E1E1" />
+            <Setter Property="StrokeThickness" Value="1" />
+            <Setter Property="StrokeShape" Value="RoundRectangle 8" />
         </Style>
     </ContentPage.Resources>
 
@@ -53,14 +69,30 @@
             <MenuFlyoutItem Text="Удалить" Command="{Binding DeleteCommand}"/>
             <MenuFlyoutSeparator/>
             <MenuFlyoutItem Text="Добавить покупателя" Command="{Binding AddCustomerCommand}"/>
+            <MenuFlyoutItem Text="Добавить категорию" Command="{Binding AddCategoryCommand}"/>
         </MenuBarItem>
         <MenuBarItem Text="Отчёт">
-            <MenuFlyoutItem Text="Список товаров" Command="{Binding ReportCommand}"/>
-            <MenuFlyoutItem Text="Продажи" Command="{Binding ReportCommand}"/>
+            <MenuFlyoutItem Text="Конструктор отчётов (по критериям)" Command="{Binding ReportBuilderCommand}"/>
+            <MenuFlyoutSeparator/>
+            <MenuFlyoutItem Text="Список товаров" Command="{Binding ProductsReportCommand}"/>
+            <MenuFlyoutItem Text="Продажи" Command="{Binding SalesReportCommand}"/>
+            <MenuFlyoutItem Text="Статистика менеджеров" Command="{Binding ManagerStatsCommand}"/>
+            <MenuFlyoutItem Text="Заказы по категориям" Command="{Binding CategoryReportCommand}"/>
+        </MenuBarItem>
+        <MenuBarItem Text="Заказы">
+            <MenuFlyoutItem Text="Все заказы" Command="{Binding OrdersCommand}"/>
+        </MenuBarItem>
+        <MenuBarItem Text="Аккаунт">
+            <MenuFlyoutItem Text="Добавить менеджера" Command="{Binding AddUserCommand}"/>
+            <MenuFlyoutItem Text="Личный кабинет" Command="{Binding AccountCommand}"/>
+            <MenuFlyoutItem Text="Выйти из аккаунта" Command="{Binding LogoutCommand}"/>
         </MenuBarItem>
     </ContentPage.MenuBarItems>
 
     <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Личный кабинет" Order="Secondary" Command="{Binding AccountCommand}"/>
+        <ToolbarItem Text="Статистика менеджеров" Order="Secondary" Command="{Binding ManagerStatsCommand}"/>
+        <ToolbarItem Text="Заказы" Order="Primary" Command="{Binding OrdersCommand}"/>
         <ToolbarItem Text="Отменить" Order="Secondary" Command="{Binding CancelCommand}"/>
         <ToolbarItem Text="Создать" Order="Secondary" Command="{Binding CreateCommand}"/>
         <ToolbarItem Text="Редактировать" Order="Secondary" Command="{Binding EditCommand}"/>
@@ -69,7 +101,7 @@
         <ToolbarItem Text="Удалить" Order="Secondary" Command="{Binding DeleteCommand}"/>
     </ContentPage.ToolbarItems>
 
-    <Grid RowDefinitions="Auto,*,Auto,Auto" RowSpacing="0">
+    <Grid RowDefinitions="Auto,Auto,*,Auto,Auto" RowSpacing="0">
 
         <!-- Шапка страницы -->
         <Border Grid.Row="0" BackgroundColor="White" Stroke="#E1E1E1" StrokeThickness="1">
@@ -78,11 +110,42 @@
                        FontSize="22" FontAttributes="Bold" TextColor="#0F6CBD"/>
                 <Label Text="Каталог товаров"
                        FontSize="13" TextColor="#616161" Margin="0,2,0,0"/>
+                <Label x:Name="RoleLabel"
+                       FontSize="12" TextColor="#0F6CBD" FontAttributes="Bold"
+                       Margin="0,6,0,0"/>
             </VerticalStackLayout>
         </Border>
 
+        <!-- Панель статистики -->
+        <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" ColumnSpacing="10" Margin="24,10,24,0">
+            <Border Style="{StaticResource StatCard}" Grid.Column="0" Padding="12,10">
+                <VerticalStackLayout>
+                    <Label x:Name="StatProducts" FontSize="20" FontAttributes="Bold" TextColor="#0F6CBD"/>
+                    <Label Text="товаров" FontSize="11" TextColor="#616161"/>
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource StatCard}" Grid.Column="1" Padding="12,10">
+                <VerticalStackLayout>
+                    <Label x:Name="StatOrders" FontSize="20" FontAttributes="Bold" TextColor="#0F6CBD"/>
+                    <Label Text="заказов" FontSize="11" TextColor="#616161"/>
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource StatCard}" Grid.Column="2" Padding="12,10">
+                <VerticalStackLayout>
+                    <Label x:Name="StatCustomers" FontSize="20" FontAttributes="Bold" TextColor="#0F6CBD"/>
+                    <Label Text="покупателей" FontSize="11" TextColor="#616161"/>
+                </VerticalStackLayout>
+            </Border>
+            <Border Style="{StaticResource StatCard}" Grid.Column="3" Padding="12,10">
+                <VerticalStackLayout>
+                    <Label x:Name="StatOverdue" FontSize="20" FontAttributes="Bold" TextColor="#107C10"/>
+                    <Label x:Name="StatOverdueTitle" Text="просрочено" FontSize="11" TextColor="#616161"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
         <!-- Сетка отображения данных из базы (ЛР4) -->
-        <Grid Grid.Row="1" RowDefinitions="Auto,*" Margin="24,12,24,0">
+        <Grid Grid.Row="2" RowDefinitions="Auto,*" Margin="24,12,24,0">
             <Grid Grid.Row="0" ColumnDefinitions="2*,3*,*,*,2*" Margin="0,0,0,4" ColumnSpacing="10">
                 <Label Text="НАЗВАНИЕ" Style="{StaticResource ColumnHeader}" Grid.Column="0"/>
                 <Label Text="ОПИСАНИЕ" Style="{StaticResource ColumnHeader}" Grid.Column="1"/>
@@ -104,8 +167,8 @@
                             <Grid ColumnDefinitions="2*,3*,*,*,2*" ColumnSpacing="10">
                                 <Label Text="{Binding Name}" FontSize="14" TextColor="#242424" Grid.Column="0"/>
                                 <Label Text="{Binding Description}" FontSize="14" TextColor="#616161" Grid.Column="1"/>
-                                <Label Text="{Binding Price, StringFormat='{0:0.00} ₽'}" FontSize="14" TextColor="#242424" Grid.Column="2"/>
-                                <Label Text="{Binding StockQuantity}" FontSize="14" TextColor="#242424" Grid.Column="3"/>
+                                <Label Text="{Binding PriceInfo}" FontSize="14" TextColor="#242424" Grid.Column="2"/>
+                                <Label Text="{Binding StockInfo}" FontSize="14" TextColor="#242424" Grid.Column="3"/>
                                 <Label Text="{Binding Category.Name}" FontSize="14"
                                        FontAttributes="Bold" TextColor="#0F6CBD" Grid.Column="4"/>
                             </Grid>
@@ -116,29 +179,50 @@
         </Grid>
 
         <!-- Баннер статуса: появляется с анимацией при успешных действиях -->
-        <Label x:Name="StatusLabel" Grid.Row="2"
+        <Label x:Name="StatusLabel" Grid.Row="3"
                Text="Сохранено" TextColor="#107C10" FontAttributes="Bold"
                HorizontalOptions="Center" Margin="0,6"
                Opacity="0" TranslationY="8"/>
 
-        <!-- Панель поиска (ЛР7) -->
-        <Border x:Name="SearchPanel" Grid.Row="3" BackgroundColor="White"
+        <!-- Панель поиска и фильтров -->
+        <Border x:Name="SearchPanel" Grid.Row="4" BackgroundColor="White"
                 Stroke="#E1E1E1" StrokeThickness="1" StrokeShape="RoundRectangle 8"
                 Padding="16,12" Margin="24,8,24,16">
             <VerticalStackLayout Spacing="8">
-                <Label Text="Поиск" FontSize="14" FontAttributes="Bold" TextColor="#242424"/>
+                <Label Text="Поиск и фильтры" FontSize="14" FontAttributes="Bold" TextColor="#242424"/>
 
-                <SearchBar x:Name="SearchName" Placeholder="Название товара"
+                <SearchBar x:Name="SearchName" Placeholder="Название или описание товара"
                            PlaceholderColor="#8A8A8A" TextColor="#242424"
                            BackgroundColor="#F5F5F5"/>
 
-                <SearchBar x:Name="SearchCategory" Placeholder="Категория"
-                           PlaceholderColor="#8A8A8A" TextColor="#242424"
-                           BackgroundColor="#F5F5F5"/>
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                    <Picker x:Name="CategoryPicker" Grid.Column="0"
+                            Title="Категория"
+                            TextColor="#242424" BackgroundColor="White"/>
+                    <Entry x:Name="PriceMinEntry" Grid.Column="1"
+                           Placeholder="Цена от" Keyboard="Numeric"
+                           TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White"/>
+                    <Entry x:Name="PriceMaxEntry" Grid.Column="2"
+                           Placeholder="Цена до" Keyboard="Numeric"
+                           TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White"/>
+                    <HorizontalStackLayout Grid.Column="3" Spacing="6" VerticalOptions="Center">
+                        <CheckBox x:Name="InStockCheck" IsChecked="True"/>
+                        <Label Text="В наличии" FontSize="13" TextColor="#242424"
+                               VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Grid>
 
-                <Button Text="Поиск" x:Name="SearchButton"
-                        Style="{StaticResource FluentButton}"
-                        Clicked="SearchButton_Clicked"/>
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                    <SearchBar x:Name="SearchCategory" Placeholder="Категория (поиск по части названия)"
+                               PlaceholderColor="#8A8A8A" TextColor="#242424"
+                               BackgroundColor="#F5F5F5" Grid.Column="0"/>
+                    <Button Text="Поиск" x:Name="SearchButton"
+                            Style="{StaticResource FluentButton}"
+                            Clicked="SearchButton_Clicked" Grid.Column="1"/>
+                    <Button Text="Сбросить"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="ResetButton_Clicked" Grid.Column="2"/>
+                </Grid>
             </VerticalStackLayout>
         </Border>
     </Grid>

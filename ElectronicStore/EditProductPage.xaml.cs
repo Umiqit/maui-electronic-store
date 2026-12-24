@@ -14,6 +14,8 @@ public partial class EditProductPage : ContentPage
         InitializeComponent();
         this.product = product;
         context = new ShopContext();
+        UnitPicker.ItemsSource = new[] { "шт.", "компл.", "упак.", "пара" }.Append(product.Unit).Distinct().ToList();
+        UnitPicker.SelectedItem = product.Unit;
 
         HeaderLabel.Text = $"Редактирование: {product.Name}";
         NameEntry.Text = product.Name;
@@ -37,18 +39,24 @@ public partial class EditProductPage : ContentPage
 
     private async void SaveButton_Clicked(object? sender, EventArgs e)
     {
-        // Анимация нажатия кнопки
+        // Анимация и звук нажатия кнопки
         if (sender is Button button)
         {
+            SoundService.PlayClick();
             await button.ScaleToAsync(0.96, 60);
             await button.ScaleToAsync(1.0, 60);
+        }
+        else
+        {
+            SoundService.PlayClick();
         }
 
         if (string.IsNullOrWhiteSpace(NameEntry.Text) ||
             !decimal.TryParse(PriceEntry.Text, out var price) ||
-            !int.TryParse(StockEntry.Text, out var stock) ||
+            !int.TryParse(StockEntry.Text, out var stock) || stock < 0 || price < 0 ||
             CategoryPicker.SelectedItem is not Category category)
         {
+            SoundService.PlayError();
             await DisplayAlertAsync("Ошибка", "Заполните все поля корректно", "Ок");
             return;
         }
@@ -58,6 +66,7 @@ public partial class EditProductPage : ContentPage
         product.Description = DescriptionEntry.Text;
         product.Price = price;
         product.StockQuantity = stock;
+        product.Unit = UnitPicker.SelectedItem as string ?? "шт.";
         product.CategoryId = category.Id;
         product.Category = category;
 
@@ -72,6 +81,7 @@ public partial class EditProductPage : ContentPage
         }
         catch (Exception ex)
         {
+            SoundService.PlayError();
             await DisplayAlertAsync("Ошибка", ex.Message, "Ок");
         }
     }

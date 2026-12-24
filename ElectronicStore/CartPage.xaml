@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ElectronicStore.CartPage"
+             Title="Корзина"
+             BackgroundColor="#FAFAFA">
+
+    <ContentPage.Resources>
+        <Style x:Key="FluentButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#0F6CBD" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+        <Style x:Key="QtyButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#E6F0FA" />
+            <Setter Property="TextColor" Value="#0F6CBD" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="WidthRequest" Value="36" />
+            <Setter Property="HeightRequest" Value="32" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style x:Key="RemoveButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="TextColor" Value="#C42B1C" />
+            <Setter Property="BorderColor" Value="#C42B1C" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="HeightRequest" Value="32" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <CollectionView x:Name="collectionView" Grid.Row="0"
+                        Margin="24,12"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="White"
+                            Stroke="#E1E1E1" StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="14,12" Margin="0,4">
+                        <Grid ColumnDefinitions="2*,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="10">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Product.Name}" FontSize="14"
+                                       FontAttributes="Bold" TextColor="#242424"/>
+                                <Label Text="{Binding Product.PriceInfo}"
+                                       FontSize="12" TextColor="#616161"/>
+                            </VerticalStackLayout>
+
+                            <Button Text="−" Grid.Column="1" Style="{StaticResource QtyButton}"
+                                    CommandParameter="{Binding .}" Clicked="Minus_Clicked"/>
+                            <Label Text="{Binding QuantityInfo}" Grid.Column="2"
+                                   FontSize="15" FontAttributes="Bold" TextColor="#242424"
+                                   VerticalTextAlignment="Center" WidthRequest="28"
+                                   HorizontalTextAlignment="Center"/>
+                            <Button Text="+" Grid.Column="3" Style="{StaticResource QtyButton}"
+                                    CommandParameter="{Binding .}" Clicked="Plus_Clicked"/>
+
+                            <Label Text="{Binding LineTotal, StringFormat='{0:0.00} ₽'}"
+                                   Grid.Column="4" FontSize="14" FontAttributes="Bold"
+                                   TextColor="#0F6CBD" VerticalTextAlignment="Center"
+                                   WidthRequest="110" HorizontalTextAlignment="End"/>
+
+                            <Button Text="✕" Grid.Column="5" Style="{StaticResource RemoveButton}"
+                                    CommandParameter="{Binding .}" Clicked="Remove_Clicked"/>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Итог и оформление -->
+        <Border Grid.Row="1" BackgroundColor="White"
+                Stroke="#E1E1E1" StrokeThickness="1"
+                Padding="24,14">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="16">
+                <Label x:Name="TotalLabel" Grid.Column="0"
+                       FontSize="18" FontAttributes="Bold" TextColor="#242424"
+                       VerticalTextAlignment="Center"/>
+                <Button Text="Очистить корзину" Grid.Column="1"
+                        Style="{StaticResource RemoveButton}" HeightRequest="36"
+                        Clicked="Clear_Clicked"/>
+                <Button Text="Оформить заказ" Grid.Column="2"
+                        Style="{StaticResource FluentButton}" x:Name="CheckoutButton"
+                        Clicked="Checkout_Clicked"/>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

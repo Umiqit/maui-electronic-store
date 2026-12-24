@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ElectronicStore.OrdersPage"
+             Title="Заказы"
+             BackgroundColor="#FAFAFA">
+
+    <ContentPage.Resources>
+        <Style x:Key="FluentButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#0F6CBD" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#E1E1E1" />
+            <Setter Property="TextColor" Value="#242424" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+        <Style x:Key="ColumnHeader" TargetType="Label">
+            <Setter Property="TextColor" Value="#616161" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+        <Style x:Key="FilterEntry" TargetType="Entry">
+            <Setter Property="TextColor" Value="#242424" />
+            <Setter Property="PlaceholderColor" Value="#8A8A8A" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="HeightRequest" Value="36" />
+            <Setter Property="BackgroundColor" Value="White" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="0">
+
+        <!-- Шапка страницы -->
+        <Border Grid.Row="0" BackgroundColor="White" Stroke="#E1E1E1" StrokeThickness="1">
+            <VerticalStackLayout Padding="24,14">
+                <Label Text="Заказы"
+                       FontSize="22" FontAttributes="Bold" TextColor="#0F6CBD"/>
+                <Label x:Name="SubtitleLabel" Text="Просмотр и обработка заказов магазина"
+                       FontSize="13" TextColor="#616161" Margin="0,2,0,0"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Панель фильтров и поиска -->
+        <Border Grid.Row="1" BackgroundColor="White"
+                Stroke="#E1E1E1" StrokeThickness="1" StrokeShape="RoundRectangle 8"
+                Padding="16,12" Margin="24,12,24,0">
+            <VerticalStackLayout Spacing="8">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+                    <Label Text="Статус:" FontSize="14" TextColor="#242424"
+                           VerticalOptions="Center" Grid.Column="0"/>
+                    <Picker x:Name="StatusPicker" Grid.Column="1"
+                            TextColor="#242424" FontSize="14"
+                            SelectedIndexChanged="StatusPicker_SelectedIndexChanged"/>
+                    <Button Text="Обновить" Grid.Column="2"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="RefreshButton_Clicked"/>
+                    <HorizontalStackLayout Grid.Column="3" Spacing="6" VerticalOptions="Center">
+                        <CheckBox x:Name="OverdueOnlyCheck"/>
+                        <Label Text="Просроченные" FontSize="13" TextColor="#C42B1C"
+                               FontAttributes="Bold" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                    <Entry x:Name="SurnameEntry" Grid.Column="0" Style="{StaticResource FilterEntry}"
+                           Placeholder="Фамилия / покупатель"/>
+                    <Entry x:Name="DateFromEntry" Grid.Column="1" Style="{StaticResource FilterEntry}"
+                           Placeholder="Дата от (дд.мм.гггг)" Keyboard="Text"/>
+                    <Entry x:Name="DateToEntry" Grid.Column="2" Style="{StaticResource FilterEntry}"
+                           Placeholder="Дата до (дд.мм.гггг)"/>
+                    <HorizontalStackLayout Grid.Column="3" Spacing="6" VerticalOptions="Center">
+                        <CheckBox x:Name="MyClientsCheck"/>
+                        <Label x:Name="MyClientsLabel" Text="Мои заказы" FontSize="13"
+                               TextColor="#242424" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                    <SearchBar x:Name="SearchBar" Grid.Column="0"
+                               Placeholder="Покупатель, телефон или № заказа"
+                               PlaceholderColor="#8A8A8A" TextColor="#242424"
+                               BackgroundColor="#F5F5F5"
+                               SearchButtonPressed="SearchButton_SearchPressed"/>
+                    <Button Text="Поиск" Grid.Column="1"
+                            Style="{StaticResource FluentButton}"
+                            Clicked="SearchButton_Clicked"/>
+                    <Button Text="Сбросить" Grid.Column="2"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="ResetButton_Clicked"/>
+                </Grid>
+
+                <Label x:Name="SummaryLabel" FontSize="12" TextColor="#616161"/>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Заголовок колонок -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,2*,2*,*,2*" Margin="24,8,24,4" ColumnSpacing="10">
+            <Label Text="ЗАКАЗ" Style="{StaticResource ColumnHeader}" Grid.Column="0"/>
+            <Label Text="ПОКУПАТЕЛЬ" Style="{StaticResource ColumnHeader}" Grid.Column="1"/>
+            <Label Text="ДАТА" Style="{StaticResource ColumnHeader}" Grid.Column="2"/>
+            <Label Text="СУММА" Style="{StaticResource ColumnHeader}" Grid.Column="3"/>
+            <Label Text="СТАТУС" Style="{StaticResource ColumnHeader}" Grid.Column="4"/>
+        </Grid>
+
+        <!-- Список заказов -->
+        <CollectionView x:Name="collectionView" Grid.Row="3" Margin="24,0"
+                        SelectionMode="Single"
+                        SelectionChanged="collectionView_SelectionChanged">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border BackgroundColor="{Binding RowColor}"
+                            Stroke="#E1E1E1" StrokeThickness="1"
+                            StrokeShape="RoundRectangle 8"
+                            Padding="12,10" Margin="0,3">
+                        <Grid ColumnDefinitions="*,2*,2*,*,2*" ColumnSpacing="10">
+                            <Label Text="{Binding Id, StringFormat='№{0}'}"
+                                   FontSize="14" FontAttributes="Bold" TextColor="#0F6CBD" Grid.Column="0"/>
+                            <VerticalStackLayout Grid.Column="1" Spacing="1">
+                                <Label Text="{Binding Customer.Name}" FontSize="14" TextColor="#242424"/>
+                                <Label Text="{Binding ManagerName, StringFormat='менеджер: {0}'}"
+                                       FontSize="10" TextColor="#8A8A8A"
+                                       IsVisible="{Binding HasManager}"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="1">
+                                <Label Text="{Binding DateInfo}" FontSize="14" TextColor="#616161"/>
+                                <Label Text="⚠ просрочен" FontSize="10" FontAttributes="Bold"
+                                       TextColor="#C42B1C" IsVisible="{Binding IsOverdue}"/>
+                            </VerticalStackLayout>
+                            <Label Text="{Binding Total, StringFormat='{0:0.00} ₽'}"
+                                   FontSize="14" TextColor="#242424" Grid.Column="3"/>
+                            <Border BackgroundColor="{Binding StatusColor}"
+                                    StrokeShape="RoundRectangle 10"
+                                    Padding="10,2" HorizontalOptions="Start"
+                                    VerticalOptions="Center" Grid.Column="4">
+                                <Label Text="{Binding StatusTitle}"
+                                       FontSize="11" FontAttributes="Bold" TextColor="White"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Панель деталей выбранного заказа -->
+        <Border x:Name="DetailsPanel" Grid.Row="4" BackgroundColor="White"
+                Stroke="#0F6CBD" StrokeThickness="1" StrokeShape="RoundRectangle 8"
+                Padding="16,12" Margin="24,8,24,16"
+                IsVisible="False">
+            <VerticalStackLayout Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label x:Name="DetailsTitle" FontSize="15" FontAttributes="Bold"
+                           TextColor="#242424" Grid.Column="0"/>
+                    <Button Text="Закрыть" Grid.Column="1"
+                            Style="{StaticResource SecondaryButton}"
+                            HeightRequest="28" FontSize="12"
+                            Clicked="CloseDetails_Clicked"/>
+                </Grid>
+
+                <Label x:Name="DetailsCustomer" FontSize="13" TextColor="#616161"/>
+
+                <!-- Позиции заказа -->
+                <Grid ColumnDefinitions="3*,*,*,*" Margin="0,4,0,0" ColumnSpacing="10">
+                    <Label Text="ТОВАР" Style="{StaticResource ColumnHeader}" Grid.Column="0"/>
+                    <Label Text="КОЛ-ВО" Style="{StaticResource ColumnHeader}" Grid.Column="1"/>
+                    <Label Text="ЦЕНА" Style="{StaticResource ColumnHeader}" Grid.Column="2"/>
+                    <Label Text="СУММА" Style="{StaticResource ColumnHeader}" Grid.Column="3"/>
+                </Grid>
+                <CollectionView x:Name="itemsView" MaximumHeightRequest="160">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="3*,*,*,*" Padding="0,3" ColumnSpacing="10">
+                                <Label Text="{Binding Product.Name}" FontSize="13" TextColor="#242424" Grid.Column="0"/>
+                                <Label Text="{Binding QuantityInfo}" FontSize="13" TextColor="#242424" Grid.Column="1"/>
+                                <Label Text="{Binding PriceInfo}" FontSize="13" TextColor="#616161" Grid.Column="2"/>
+                                <Label Text="{Binding Sum, StringFormat='{0:0.00} ₽'}"
+                                       FontSize="13" FontAttributes="Bold" TextColor="#242424" Grid.Column="3"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label x:Name="DetailsTotal" FontSize="14" FontAttributes="Bold"
+                       TextColor="#0F6CBD" HorizontalOptions="End"/>
+
+                <!-- Смена статуса (админ и менеджер) -->
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                    <Label Text="Статус:" FontSize="14" TextColor="#242424"
+                           VerticalOptions="Center" Grid.Column="0"/>
+                    <Picker x:Name="DetailsStatusPicker" Grid.Column="1"
+                            TextColor="#242424" FontSize="14"/>
+                    <Button Text="Сохранить статус" Grid.Column="2"
+                            Style="{StaticResource FluentButton}"
+                            Clicked="SaveStatus_Clicked"/>
+                </Grid>
+
+                <!-- Переназначение ответственного менеджера (только админ) -->
+                <Grid x:Name="ManagerAssignPanel" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10"
+                      IsVisible="False">
+                    <Label Text="Менеджер:" FontSize="14" TextColor="#242424"
+                           VerticalOptions="Center" Grid.Column="0"/>
+                    <Picker x:Name="ManagerPicker" Grid.Column="1"
+                            TextColor="#242424" FontSize="14"/>
+                    <Button Text="Назначить" Grid.Column="2"
+                            Style="{StaticResource SecondaryButton}"
+                            Clicked="AssignManager_Clicked"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Баннер статуса -->
+        <Label x:Name="StatusLabel" Grid.Row="4"
+               Text="Сохранено" TextColor="#107C10" FontAttributes="Bold"
+               HorizontalOptions="Center" VerticalOptions="Start" Margin="0,6"
+               Opacity="0" TranslationY="8" InputTransparent="True"/>
+    </Grid>
+
+</ContentPage>

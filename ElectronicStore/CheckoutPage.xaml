@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="ElectronicStore.CheckoutPage"
+             Title="Оформление заказа"
+             BackgroundColor="#FAFAFA">
+
+    <ContentPage.Resources>
+        <Style x:Key="InvalidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="#C42B1C" />
+            <Setter Property="HeightRequest" Value="45" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style x:Key="ValidEntryStyle" TargetType="Entry">
+            <Setter Property="TextColor" Value="#242424" />
+            <Setter Property="HeightRequest" Value="45" />
+            <Setter Property="BackgroundColor" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style x:Key="FluentButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#0F6CBD" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="Label">
+            <Setter Property="TextColor" Value="#616161" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="6" Padding="24" MaximumWidthRequest="560"
+                             HorizontalOptions="Center">
+
+            <Label Text="Оформление заказа"
+                   FontSize="20" FontAttributes="Bold" TextColor="#0F6CBD" Margin="0,0,0,4"/>
+            <Label x:Name="SummaryLabel" FontSize="13" TextColor="#616161" Margin="0,0,0,12"/>
+
+            <Label Text="ФИО (Фамилия Имя Отчество)" Style="{StaticResource FieldLabel}"/>
+            <Entry x:Name="FullNameEntry" Placeholder="Иванов Иван Иванович"
+                   TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
+                <Entry.Behaviors>
+                    <toolkit:TextValidationBehavior
+                        InvalidStyle="{StaticResource InvalidEntryStyle}"
+                        ValidStyle="{StaticResource ValidEntryStyle}"
+                        Flags="ValidateOnValueChanged"
+                        RegexPattern="^[А-ЯЁ][а-яё]+(-[А-ЯЁ][а-яё]+)? [А-ЯЁ][а-яё]+(-[А-ЯЁ][а-яё]+)? [А-ЯЁ][а-яё]+(-[А-ЯЁ][а-яё]+)?$"/>
+                </Entry.Behaviors>
+            </Entry>
+
+            <Label Text="ЭЛЕКТРОННАЯ ПОЧТА" Style="{StaticResource FieldLabel}" Margin="0,8,0,0"/>
+            <Entry x:Name="EmailEntry" Placeholder="login@example.com"
+                   TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
+                <Entry.Behaviors>
+                    <toolkit:TextValidationBehavior
+                        InvalidStyle="{StaticResource InvalidEntryStyle}"
+                        ValidStyle="{StaticResource ValidEntryStyle}"
+                        Flags="ValidateOnValueChanged"
+                        RegexPattern="^([\w\.\-]+)@([\w\-]+)((\.(\w){2,3})+)$"/>
+                </Entry.Behaviors>
+            </Entry>
+
+            <Label Text="ТЕЛЕФОН" Style="{StaticResource FieldLabel}" Margin="0,8,0,0"/>
+            <Grid ColumnDefinitions="220,*" ColumnSpacing="10">
+                <Picker x:Name="CountryPicker" Grid.Column="0"
+                        TextColor="#242424" BackgroundColor="White"
+                        ItemsSource="{Binding Countries}"
+                        ItemDisplayBinding="{Binding Name}"
+                        SelectedIndexChanged="CountryPicker_SelectedIndexChanged"/>
+                <Entry x:Name="PhoneEntry" Grid.Column="1"
+                       Placeholder="Номер телефона"
+                       Keyboard="Telephone"
+                       TextColor="#242424" PlaceholderColor="#8A8A8A" BackgroundColor="White">
+                    <Entry.Behaviors>
+                        <toolkit:TextValidationBehavior
+                            InvalidStyle="{StaticResource InvalidEntryStyle}"
+                            ValidStyle="{StaticResource ValidEntryStyle}"
+                            Flags="ValidateOnValueChanged"
+                            RegexPattern="^[+0-9\s\-\(\)]{7,18}$"/>
+                    </Entry.Behaviors>
+                </Entry>
+            </Grid>
+            <Label x:Name="PhoneHintLabel" FontSize="11" TextColor="#616161"/>
+
+            <Button Text="Подтвердить заказ" x:Name="ConfirmButton"
+                    Style="{StaticResource FluentButton}" Margin="0,16,0,0"
+                    Clicked="ConfirmButton_Clicked"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

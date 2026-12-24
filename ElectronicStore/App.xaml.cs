@@ -32,7 +32,11 @@ namespace ElectronicStore
         protected override Window CreateWindow(IActivationState? activationState)
         {
             CrashLog.Write("CreateWindow");
-            return new Window(new AppShell());
+            // Стартовый экран — вход в систему (администратор / менеджер / покупатель).
+            // Оборачиваем в NavigationPage: без него Navigation.PushAsync со страницы
+            // входа (кнопка «Зарегистрироваться») не работает — переход молча не происходит.
+            // После успешной авторизации открывается AppShell / CustomerShell (см. LoginPage).
+            return new Window(new NavigationPage(new LoginPage()));
         }
     }
 }

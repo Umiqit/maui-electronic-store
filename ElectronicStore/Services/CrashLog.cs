@@ -5,9 +5,30 @@ namespace ElectronicStore.Services;
 public static class CrashLog
 {
     private static readonly string Path =
-        System.IO.Path.Combine(FileSystem.AppDataDirectory, "crash.log");
+        System.IO.Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "ElectronicStore", "crash.log");
 
     private static readonly object Gate = new();
+
+    static CrashLog()
+    {
+        try
+        {
+            // Папка %LOCALAPPDATA%\ElectronicStore может не существовать
+            // (приложение распространяется без установки) — создаём её,
+            // иначе каждая запись в лог молча терялась.
+            var dir = System.IO.Path.GetDirectoryName(Path);
+            if (dir is not null)
+            {
+                Directory.CreateDirectory(dir);
+            }
+        }
+        catch
+        {
+            // диагностика не должна ронять приложение
+        }
+    }
 
     public static void Write(string message)
     {

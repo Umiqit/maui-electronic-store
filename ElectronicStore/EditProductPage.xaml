@@ -69,6 +69,8 @@
                 </Entry.Behaviors>
             </Entry>
 
+            <Label Text="ЕДИНИЦА ИЗМЕРЕНИЯ" Style="{StaticResource FieldLabel}"/>
+            <Picker x:Name="UnitPicker" TextColor="#242424" BackgroundColor="White"/>
             <Label Text="КАТЕГОРИЯ" Style="{StaticResource FieldLabel}"/>
             <Picker x:Name="CategoryPicker" TextColor="#242424" BackgroundColor="White"
                     ItemDisplayBinding="{Binding Name}"/>

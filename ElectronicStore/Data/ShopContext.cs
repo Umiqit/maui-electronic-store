@@ -22,6 +22,7 @@ public partial class ShopContext : DbContext
     public virtual DbSet<Customer> Customers => Set<Customer>();
     public virtual DbSet<Order> Orders => Set<Order>();
     public virtual DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public virtual DbSet<AppUser> Users => Set<AppUser>();
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         => optionsBuilder.UseNpgsql(
@@ -46,6 +47,7 @@ public partial class ShopContext : DbContext
             entity.Property(e => e.Description).HasColumnName("description");
             entity.Property(e => e.Price).HasColumnName("price").HasPrecision(12, 2);
             entity.Property(e => e.StockQuantity).HasColumnName("stock_quantity");
+            entity.Property(e => e.Unit).HasColumnName("unit").HasMaxLength(20);
             entity.Property(e => e.CategoryId).HasColumnName("category_id");
             entity.HasOne(e => e.Category)
                   .WithMany(c => c.Products)
@@ -61,6 +63,11 @@ public partial class ShopContext : DbContext
             entity.Property(e => e.Name).HasColumnName("name").HasMaxLength(100);
             entity.Property(e => e.Email).HasColumnName("email").HasMaxLength(120);
             entity.Property(e => e.Phone).HasColumnName("phone").HasMaxLength(20);
+            entity.Property(e => e.UserId).HasColumnName("user_id");
+            entity.HasOne(e => e.User)
+                  .WithMany()
+                  .HasForeignKey(e => e.UserId)
+                  .OnDelete(DeleteBehavior.SetNull);
         });
 
         modelBuilder.Entity<Order>(entity =>
@@ -69,7 +76,12 @@ public partial class ShopContext : DbContext
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.CustomerId).HasColumnName("customer_id");
-            entity.Property(e => e.OrderDate).HasColumnName("order_date");
+            entity.Property(e => e.ManagerId).HasColumnName("manager_id").IsConcurrencyToken();
+            entity.HasOne(e => e.Manager).WithMany().HasForeignKey(e => e.ManagerId).OnDelete(DeleteBehavior.SetNull);
+            entity.Property(e => e.OrderDate).HasColumnName("order_date")
+                  // В базе колонка — timestamp without time zone: Npgsql ждёт
+                  // DateTime с Kind=Unspecified (иначе ошибка "only UTC is supported")
+                  .HasColumnType("timestamp without time zone");
             entity.Property(e => e.Status).HasColumnName("status").HasMaxLength(20);
             entity.HasOne(e => e.Customer)
                   .WithMany(c => c.Orders)
@@ -85,6 +97,7 @@ public partial class ShopContext : DbContext
             entity.Property(e => e.OrderId).HasColumnName("order_id");
             entity.Property(e => e.ProductId).HasColumnName("product_id");
             entity.Property(e => e.Quantity).HasColumnName("quantity");
+            entity.Property(e => e.Unit).HasColumnName("unit").HasMaxLength(20);
             entity.Property(e => e.Price).HasColumnName("price").HasPrecision(12, 2);
             entity.HasOne(e => e.Order)
                   .WithMany(o => o.OrderItems)
@@ -94,6 +107,19 @@ public partial class ShopContext : DbContext
                   .WithMany()
                   .HasForeignKey(e => e.ProductId)
                   .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<AppUser>(entity =>
+        {
+            entity.ToTable("users");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Login).HasColumnName("login").HasMaxLength(50);
+            entity.Property(e => e.Password).HasColumnName("password").HasMaxLength(100);
+            entity.Property(e => e.Role).HasColumnName("role").HasMaxLength(20);
+            entity.Property(e => e.FullName).HasColumnName("full_name").HasMaxLength(100);
+            entity.Property(e => e.Phone).HasColumnName("phone").HasMaxLength(20);
+            entity.Property(e => e.Email).HasColumnName("email").HasMaxLength(120);
         });
 
         OnModelCreatingPartial(modelBuilder);

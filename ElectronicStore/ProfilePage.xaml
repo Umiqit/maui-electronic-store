@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ElectronicStore.ProfilePage"
+             Title="Личный кабинет"
+             BackgroundColor="#FAFAFA">
+
+    <ContentPage.Resources>
+        <Style x:Key="FluentButton" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#0F6CBD" />
+            <Setter Property="TextColor" Value="White" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="FontAttributes" Value="Bold" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="HeightRequest" Value="36" />
+        </Style>
+        <Style x:Key="ColumnHeader" TargetType="Label">
+            <Setter Property="TextColor" Value="#616161" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="12" Padding="24" MaximumWidthRequest="720"
+                             HorizontalOptions="Center">
+
+            <!-- Карточка пользователя -->
+            <Border x:Name="UserCard" BackgroundColor="White"
+                    Stroke="#E1E1E1" StrokeThickness="1" StrokeShape="RoundRectangle 12"
+                    Padding="20,16">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                    <Border Grid.Column="0" BackgroundColor="#0F6CBD"
+                            StrokeShape="RoundRectangle 24" WidthRequest="48" HeightRequest="48"
+                            VerticalOptions="Center">
+                        <Label x:Name="AvatarLabel" Text="?"
+                               TextColor="White" FontAttributes="Bold" FontSize="18"
+                               HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Border>
+                    <VerticalStackLayout Grid.Column="1" Spacing="2">
+                        <Label x:Name="NameLabel" FontSize="18" FontAttributes="Bold" TextColor="#242424"/>
+                        <Label x:Name="ContactsLabel" FontSize="13" TextColor="#616161"/>
+                        <Label x:Name="StatsLabel" FontSize="13" TextColor="#0F6CBD" FontAttributes="Bold"/>
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <Button Text="Изменить пароль и контакты" Style="{StaticResource FluentButton}" Clicked="Account_Clicked"/>
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Мои заказы" FontSize="16" FontAttributes="Bold" TextColor="#242424"
+                       VerticalOptions="Center" Grid.Column="0"/>
+                <Button Text="Выйти из аккаунта" Grid.Column="1"
+                        Style="{StaticResource FluentButton}"
+                        Clicked="Logout_Clicked"/>
+            </Grid>
+
+            <!-- Список заказов -->
+            <CollectionView x:Name="ordersView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="White"
+                                Stroke="#E1E1E1" StrokeThickness="1"
+                                StrokeShape="RoundRectangle 8"
+                                Padding="14,10" Margin="0,3">
+                            <VerticalStackLayout Spacing="4">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding Header}" FontSize="14" FontAttributes="Bold"
+                                           TextColor="#0F6CBD" Grid.Column="0"/>
+                                    <Border BackgroundColor="{Binding StatusColor}"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="10,2" HorizontalOptions="End"
+                                            VerticalOptions="Center" Grid.Column="1">
+                                        <Label Text="{Binding StatusTitle}"
+                                               FontSize="11" FontAttributes="Bold" TextColor="White"/>
+                                    </Border>
+                                </Grid>
+                                <Label Text="{Binding ItemsInfo}" FontSize="13" TextColor="#616161"/>
+                                <Label Text="{Binding TotalInfo}" FontSize="13" FontAttributes="Bold"
+                                       TextColor="#242424" HorizontalOptions="End"/>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label x:Name="EmptyLabel" Text="У вас пока нет заказов — загляните в каталог!"
+                   FontSize="13" TextColor="#616161" HorizontalOptions="Center"
+                   IsVisible="False" Margin="0,16"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
